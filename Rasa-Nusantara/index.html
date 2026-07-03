@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rasa Nusantara — portal multimedia resep makanan khas Indonesia.">
+  <title>Rasa Nusantara | Resep Makanan Indonesia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-mark">RN</div>
+    <p>Menyiapkan cita rasa Nusantara...</p>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Rasa Nusantara">
+      <span class="brand-mark">RN</span>
+      <span>
+        <strong>Rasa Nusantara</strong>
+        <small>Resep Indonesia</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+      <a href="#home">Home</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#categories">Categories</a>
+      <a href="#popular">Popular</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#videos">Video Recipes</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Ganti tema">☾</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-slider" id="heroSlider" aria-live="polite"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Portal multimedia resep autentik Indonesia</p>
+        <h1>Rasa Nusantara</h1>
+        <p>Jelajahi 100 resep khas Indonesia dari Aceh sampai Papua — foto placeholder, video placeholder, sejarah, gizi, favorit, timer, dan daftar belanja.</p>
+        <form class="hero-search" id="heroSearch">
+          <input id="globalSearch" type="search" placeholder="Cari rendang, Papua, soto, atau kategori..." autocomplete="off">
+          <button type="submit">Cari Resep</button>
+        </form>
+        <div class="hero-actions">
+          <button class="primary-action ripple" id="randomRecipeBtn" type="button">Hari Ini Masak Apa?</button>
+          <a class="secondary-action" href="#recipes">Lihat Semua</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-cats section-pad" id="categories">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Kategori cepat</p>
+        <h2>Temukan berdasarkan jenis masakan</h2>
+      </div>
+      <div class="category-strip" id="categoryStrip"></div>
+    </section>
+
+    <section class="section-pad">
+      <div class="feature-grid">
+        <article class="featured-panel reveal" id="featuredRecipe"></article>
+        <aside class="stat-panel reveal" id="statsPanel"></aside>
+      </div>
+    </section>
+
+    <section class="section-pad recipes-section" id="recipes">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Recipes</p>
+        <h2>Katalog resep khas Indonesia</h2>
+      </div>
+      <div class="toolbar reveal">
+        <label>
+          Provinsi
+          <select id="provinceFilter"><option value="">Semua Provinsi</option></select>
+        </label>
+        <label>
+          Kategori
+          <select id="categoryFilter"><option value="">Semua Kategori</option></select>
+        </label>
+        <label>
+          Kesulitan
+          <select id="difficultyFilter"><option value="">Semua Level</option></select>
+        </label>
+        <label>
+          Waktu Memasak
+          <select id="timeFilter">
+            <option value="">Semua Waktu</option>
+            <option value="30">≤ 30 menit</option>
+            <option value="60">≤ 60 menit</option>
+            <option value="120">≤ 120 menit</option>
+          </select>
+        </label>
+        <button id="resetFilters" class="ghost-button" type="button">Reset</button>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <section class="section-pad split-section" id="popular">
+      <div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">Popular</p>
+          <h2>Resep favorit pembaca</h2>
+        </div>
+        <div class="compact-list" id="popularList"></div>
+      </div>
+      <div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">Newest Recipe</p>
+          <h2>Inspirasi terbaru</h2>
+        </div>
+        <div class="compact-list" id="newestList"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="favorites">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Favorites</p>
+        <h2>Favorit dan terakhir dilihat</h2>
+      </div>
+      <div class="split-section">
+        <div class="recipe-grid small-grid" id="favoriteGrid"></div>
+        <div class="compact-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <section class="section-pad gallery-section" id="gallery">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2>Galeri kuliner Nusantara</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="section-pad" id="videos">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Video Recipes</p>
+        <h2>Video placeholder untuk pembelajaran</h2>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <section class="section-pad utility-section">
+      <div class="shopping-panel reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Shopping List</p>
+          <h2>Daftar belanja otomatis</h2>
+        </div>
+        <div id="shoppingList" class="shopping-list"></div>
+        <button class="ghost-button" id="clearShopping" type="button">Bersihkan Daftar</button>
+      </div>
+      <div class="timer-panel reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Cooking Timer</p>
+          <h2>Timer memasak</h2>
+        </div>
+        <div class="timer-display" id="timerDisplay">00:10:00</div>
+        <div class="timer-controls">
+          <input id="timerMinutes" type="number" min="1" max="240" value="10" aria-label="Menit timer">
+          <button id="startTimer" type="button">Mulai</button>
+          <button id="pauseTimer" type="button">Jeda</button>
+          <button id="resetTimer" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad about-contact" id="about">
+      <div class="about-copy reveal">
+        <p class="eyebrow">About</p>
+        <h2>Dibuat untuk mengenalkan keragaman kuliner Indonesia</h2>
+        <p>Data makanan disusun dari hidangan nyata yang dikenal luas sebagai kuliner daerah di Indonesia. Detail bahan dan langkah memakai pola resep rumahan yang umum digunakan; nilai gizi bersifat perkiraan per porsi.</p>
+        <p class="source-note">Rujukan: Wonderful Indonesia, portal pemerintah daerah, KBBI/Kemdikbud, dan referensi resep Indonesia populer.</p>
+      </div>
+      <form class="contact-form reveal" id="contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Kirim pesan</h2>
+        <input type="text" placeholder="Nama" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Pesan" rows="5" required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">Newsletter</p>
+        <h2>Dapatkan inspirasi masak mingguan</h2>
+      </div>
+      <form id="newsletterForm">
+        <input type="email" placeholder="email@example.com" required>
+        <button type="submit">Berlangganan</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Rasa Nusantara. Website statis multimedia resep Indonesia.</p>
+    <a href="#top">Kembali ke atas</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="recipeModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lightboxClose" type="button" aria-label="Tutup galeri">×</button>
+    <div id="lightboxImage"></div>
+  </div>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/favorite.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
