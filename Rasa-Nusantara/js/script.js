@@ -183,17 +183,7 @@
       .join("");
   }
 
-  /* Render grid video placeholder. */
-  function renderVideos() {
-    const items = recipes.filter((r) => r.waktuMemasakMenit <= 60).slice(0, 8);
-    els.videoGrid.innerHTML = items
-      .map(
-        (r) =>
-          `<button class="video-thumb" type="button" data-open="${r.id}" style="${artStyle(r)}">${ImageHelper.recipeImg(r, "recipe-photo recipe-photo--video")}<strong>${r.nama}</strong></button>`
-      )
-      .join("");
-  }
-
+  
   /* Render daftar belanja dari localStorage. */
   function renderShopping() {
     const items = FavoriteStore.getShopping();
@@ -281,7 +271,7 @@
     renderSideLists();
     renderFavorites();
     renderGallery();
-    renderVideos();
+  
     renderShopping();
     updateTimerDisplay();
     applyAndRender();

@@ -319,9 +319,26 @@
       deskripsi: `${nama} adalah hidangan khas yang identik dengan ${daerahAsal}, ${provinsi}. Hidangan ini memakai ${main} dan ${spice}, sehingga mencerminkan karakter rasa daerahnya.`,
       sejarahSingkat: `${nama} dikenal luas dalam tradisi kuliner ${provinsi}. Informasi asal-usulnya dirangkum secara hati-hati sebagai hidangan daerah yang hidup dalam kebiasaan makan masyarakat setempat, tanpa klaim tanggal atau tokoh pencipta yang tidak pasti.`,
      gambar: {
-    alt: nama,
-    src: `assets/images/${slugify(nama)}.jpg`,
-    placeholder: "assets/images/placeholder.jpg"
+  alt: nama,
+  src: `assets/images/${slugify(nama)}.jpg`,
+
+  // dipakai oleh images.js
+  fallback: "assets/images/placeholder.jpg",
+  placeholder: "assets/images/placeholder.jpg",
+
+  gallery: [
+    `assets/images/${slugify(nama)}.jpg`,
+    `assets/images/${slugify(nama)}.jpg`,
+    `assets/images/${slugify(nama)}.jpg`
+  ],
+
+  galleryFallback: [
+    "assets/images/placeholder.jpg",
+    "assets/images/placeholder.jpg",
+    "assets/images/placeholder.jpg"
+  ],
+
+  style: ""
 },
       video: {
         placeholder: true,

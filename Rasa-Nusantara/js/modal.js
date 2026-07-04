@@ -32,10 +32,13 @@
   }
 
   /* Merender isi modal detail resep. */
-  function renderModal() {
+  async function renderModal() {
+    console.log(currentRecipe);
+
     const r = currentRecipe;
     const related = getRelated(r);
     const shopping = FavoriteStore.getShopping();
+    const videoId = await window.searchYoutubeVideo(`${r.nama} resep Indonesia`);
 
     modalBody.innerHTML = `
       <header class="modal-hero" style="${ImageHelper.artStyle(r)}">
@@ -57,10 +60,23 @@
             ${ImageHelper.galleryImg(r, 1)}
             ${ImageHelper.galleryImg(r, 2)}
           </div>
-          <div class="placeholder-video" style="${ImageHelper.artStyle(r)}">
-            ${ImageHelper.recipeImg(r, "recipe-photo recipe-photo--video-block")}
-            <p>${r.video.title}<br><small>Ganti dengan file video di assets/videos/</small></p>
-          </div>
+          <div class="placeholder-video">
+  ${
+    videoId
+      ? `
+      <iframe
+        width="100%"
+        height="350"
+        src="https://www.youtube.com/embed/${videoId}"
+        title="${r.nama}"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      `
+      : `<p>Video tidak ditemukan.</p>`
+  }
+</div>s
           <div class="meta-row">
             <span class="pill">${r.kategori}</span>
             <span class="pill">Prep: ${r.waktuPersiapan}</span>
@@ -130,17 +146,21 @@
   }
 
   /* Membuka modal dan mencatat recently viewed. */
-  window.openRecipeModal = function openRecipeModal(recipe) {
-    currentRecipe = recipe;
-    currentServings = recipe.porsi;
-    FavoriteStore.addRecent(recipe.id);
-    FavoriteStore.addIngredients(recipe);
-    window.dispatchEvent(new CustomEvent("shopping-updated"));
-    renderModal();
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-  };
+window.openRecipeModal = async function openRecipeModal(recipe) {
+  console.log("Modal dibuka", recipe);
+
+  currentRecipe = recipe;
+  currentServings = recipe.porsi;
+  FavoriteStore.addRecent(recipe.id);
+  FavoriteStore.addIngredients(recipe);
+  window.dispatchEvent(new CustomEvent("shopping-updated"));
+
+  await renderModal();
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+};
 
   /* Menutup modal detail resep. */
   function closeModal() {
